@@ -1,0 +1,263 @@
+/* --- 基础设置 --- */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* 确保 padding 不会撑破布局 */
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0d0221; /* 深紫色背景 */
+    color: #00ffff;           /* 霓虹蓝文字 */
+    font-family: 'Courier New', Courier, monospace;
+    overflow-x: hidden;       /* 防止横向滚动条 */
+}
+
+/* --- 导航栏 (赛博玻璃拟态风格) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(13, 2, 33, 0.85); /* 半透明深底 */
+    backdrop-filter: blur(10px);      /* 模糊背景 */
+    border-bottom: 2px solid #ff00ff;  /* 霓虹粉底边 */
+    padding: 0.8rem 2rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+.logo img {
+    width: 35px;
+    margin-right: 10px;
+    filter: drop-shadow(0 0 5px #ff00ff);
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li a {
+    padding: 5px 15px;
+    text-decoration: none;
+    color: #00ffff;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: 0.3s;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+.navbar ul li a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 15px #ff00ff, 0 0 5px #ffffff;
+    border-bottom: 2px solid #ff00ff;
+}
+
+/* --- 主页 Section (带背景图) --- */
+#home {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* 使用 vh 确保占满屏幕 */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+#home::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* 注意：HTML/CSS 里的路径一定要用正斜杠 / */
+    background: url("../img/Group 1.svg") no-repeat center center/cover;
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+    opacity: 0.3; /* 降低透明度，让文字更清晰 */
+}
+
+#projects {
+    display: flex;
+    flex-direction: column;
+    background-color: black; /* 这里会覆盖 body 的深紫色 */
+}
+
+#projects h1{
+
+margin: 60px;
+
+}
+
+.heading {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    letter-spacing: 5px;
+}
+
+.neon-text {
+    color: #ff00ff;
+    text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+}
+
+/* --- 内容区块 --- */
+section {
+    padding: 100px 20px;
+    min-height: 80vh;
+    display: flex;          /* 新增：让 section 内部也支持弹性布局 */
+    flex-direction: column; /* 新增：内容垂直排列 */
+    align-items: center;    /* 新增：水平居中 */
+}
+
+.box {
+    border: 1px solid #00ffff;
+    background: rgba(0, 255, 255, 0.05);
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 5px;
+    transition: 0.4s;
+}
+
+.box:hover {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    transform: translateY(-5px);
+    background: rgba(0, 255, 255, 0.1);
+}
+
+
+
+/* --- 项目图片预览 --- */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;       /* 自动换行 */
+    justify-content: center;
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;           /* 默认占满 */
+    max-width: 400px;      /* 但最大不超过 400px */
+    height: auto;
+    border: 2px solid #ff00ff;
+    /* ... 保持你原来的 filter 和 transition ... */
+}
+
+.gallery img:hover {
+    filter: grayscale(0%) brightness(1.1);
+    box-shadow: 0 0 15px #ff00ff;
+}
+
+/* --- About Me 部分：图文并排且居中 --- */
+#about {
+    text-align: center; /* 标题居中 */
+}
+
+.about {
+    display: flex;
+    justify-content: center; /* 水平居中整个容器 */
+    align-items: center;     /* 垂直方向对齐 */
+    gap: 50px;              /* 图片和文字之间的距离 */
+    max-width: 900px;
+    margin: 40px auto;      /* 容器本身在页面居中 */
+    padding: 20px;
+}
+
+.about img {
+    width: 200px;           /* 你的头像大小 */
+    border: 2px solid #00ffff;
+    border-radius: 15px;    /* 稍微圆角一点更好看 */
+    box-shadow: 0 0 15px #00ffff;
+}
+
+.name {
+    text-align: left;       /* 文字相对于图片左对齐 */
+    flex: 1;
+}
+
+.name h2 {
+    color: #ff00ff;         /* 名字用霓虹粉 */
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+/* --- Contact 部分：图标变大且居中 --- */
+#contact {
+    text-align: center;
+}
+
+#contact h4 {
+    margin-bottom: 30px;
+    color: #ffffff;
+    opacity: 0.8;
+}
+
+.contact-content {
+    display: flex;
+    justify-content: center; /* 图标居中 */
+    gap: 40px;              /* 图标间距 */
+}
+
+/* 调大图标的核心：font-size */
+.contact-content i {
+    font-size: 3.5rem;      /* 这里控制图标大小，3.5rem 已经很大了 */
+    color: #00ffff;
+    transition: 0.3s;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+.contact-content a:hover i {
+    color: #ff00ff;
+    text-shadow: 0 0 20px #ff00ff;
+    transform: translateY(-10px); /* 悬停时往上跳一点，很有动感 */
+}
+
+/* --- Footer 样式 --- */
+footer {
+    padding: 50px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3); /* 稍微深一点的页脚 */
+    border-top: 2px solid #ff00ff;   /* 变粗并实色，呼应顶栏 */
+    font-size: 0.9rem;
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+.footer-content{
+
+max-width: 960px;
+
+margin: 0 auto;
+
+font-family: fantasy;
+
+font-style: normal;
+
+font-weight: 300;
+
+line-height: 1.4;
+
+letter-spacing: .03em;
+
+font-size: 1em;
+
+}
+
+.credit{
+
+text-align: center;
+
+}

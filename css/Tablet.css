@@ -1,0 +1,59 @@
+
+
+/* --- 教育背景部分：卡片布局调整 --- */
+.columns {
+    display: flex;
+    flex-wrap: wrap;       /* 确保在平板上如果太宽可以自动换行 */
+    justify-content: center;
+    padding: 20px;
+}
+
+/* 之前这里漏掉了点 . */
+.box {
+    height: auto;          /* 平板上内容可能变多，建议用 auto 代替固定高度 */
+    min-height: 200px;
+    width: 90%;            /* 平板上让卡片占满大部分宽度 */
+    max-width: 400px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    margin: 15px;
+    padding: 20px;
+}
+
+.box h2 {
+    /* 修正了 Irgb 为 rgb */
+    color: rgb(189, 47, 202); 
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.box p {
+    color: rgb(204, 77, 147);
+    font-size: 1rem;
+}
+
+/* --- 关于我部分：图片和文字 --- */
+.about {
+    flex-direction: column; /* 平板屏幕窄时，让图片和文字上下排列 */
+    text-align: center;
+}
+
+.about img {
+    padding: 20px;
+    width: 300px;          /* 稍微调小一点，防止撑破屏幕 */
+    height: auto;          /* 保持比例 */
+}
+
+/* 之前这里漏掉了点 . */
+.name {
+    padding: 15px;
+    text-align: center;
+}
+
+.name h2 {
+    font-size: 1.7rem;
+}
+
+.name p {
+    font-size: 1.1rem;
+}
